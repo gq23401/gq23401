@@ -1,0 +1,89 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+h2 {
+  font-size: 2.5em;
+  line-height: 1.1;
+  filter: drop-shadow(0 1px 3px #ceedf0)
+}
+
+.calculator-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+form, form label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1em;
+}
+
+form label, form label input {
+  width: 98%;
+}
+
+form label small {
+  color: red;
+}
+
+form label input {
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.display-fee p {
+  font-size: 1.2em;
+}
+
+.display-fee p span {
+  color: #646cff;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+button {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #616161e1;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all ease-out .32s;
+}
+button:hover {
+  border-color: #646cff;
+  background-color: #646cff;
+  transition: all ease-in .32s;
+}
+button:focus,
+button:focus-visible {
+  outline: 0;
+}
+
+
+@media screen and (max-width: 754px) {
+  #root {
+    padding: 1rem 2rem;
+  }
+  .calculator-container {
+    grid-template-columns: 1fr;
+  }
+
+  form, form label {
+    gap: .7em;
+  }
+
+  .display-fee {
+    grid-row-start: 1;
+  }
+}

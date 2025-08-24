@@ -1,0 +1,157 @@
+$primary-color: #00bfe6;
+$primary-color-light: #4de1ffab;
+$primary-color-dark: #006a80;
+
+.logo-outer {
+	display: none;
+	color: #1a2027;
+}
+
+.logo-outer,
+.logo-inner {
+	h2 {
+		color: #faffff;
+		font-size: 2em;
+		line-height: 1.1;
+		letter-spacing: 3px;
+		text-shadow: #fff 0 1px 18px, 0 0 3px #fff, 0 0 50px #fff;
+	}
+}
+
+.app-container {
+	max-width: 1080px;
+	min-height: 376px;
+	border: 1px solid $primary-color !important;
+	margin: 13dvh auto;
+	box-shadow: 0 0 7px #fff, 0 0 10px #fff, 0 0 21px #fff,
+		0 0 42px $primary-color-light, 0 0 82px $primary-color,
+		0 0 92px $primary-color, 0 0 102px $primary-color, 0 0 151px $primary-color;
+	border-radius: 1rem;
+}
+
+.calculator-container {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 1rem;
+
+	form {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 1em;
+		padding: 6px 10px;
+		border-radius: 8px;
+		padding: 0 1rem 0.6rem;
+
+		input {
+			color: #ffffff !important;
+		}
+
+		.input-field {
+			width: 100% !important;
+			color: #ffffff !important;
+		}
+	}
+
+	.display-fee {
+		background: url("./assets/image/delivery.jpeg");
+		border-radius: 1rem;
+		background-repeat: no-repeat;
+		background-size: cover;
+		background-position: center;
+		position: relative;
+		z-index: 0;
+		display: flex;
+		align-items: flex-start;
+		justify-content: center;
+
+		&::after {
+			position: absolute;
+			display: block;
+			content: "";
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background-color: rgba(0, 0, 0, 0.6);
+			border-radius: 1rem;
+			z-index: 1;
+		}
+
+		.display-content {
+			position: relative;
+			z-index: 5;
+			width: fit-content;
+
+			p {
+				font-size: 1.1rem;
+				color: white;
+				text-align: left !important;
+
+				&:last-child {
+					font-size: 1.3rem;
+					font-weight: 700;
+				}
+
+				span {
+					letter-spacing: 2px;
+				}
+			}
+		}
+	}
+}
+
+button {
+	width: 100%;
+	border-radius: 8px;
+	border: 1px solid transparent;
+	padding: 0.6em 1.2em;
+	font-size: 1em;
+	font-weight: 500;
+	font-family: inherit;
+	background-color: #616161e1;
+	color: #ffffff;
+	cursor: pointer;
+	transition: all ease-out 0.32s;
+}
+button:hover {
+	border-color: $primary-color;
+	background-color: $primary-color;
+	transition: all ease-in 0.32s;
+}
+button:focus,
+button:focus-visible {
+	outline: 0;
+}
+
+@media screen and (max-width: 1154px) {
+	.app-container {
+		margin-left: 50px;
+		margin-right: 50px;
+	}
+}
+
+@media screen and (max-width: 754px) {
+	#root {
+		padding: 1rem;
+	}
+
+	.app-container {
+		margin: 4dvh auto;
+	}
+	.calculator-container {
+		grid-template-columns: 1fr;
+	}
+
+	.logo-outer {
+		display: contents;
+	}
+
+	.logo-inner {
+		display: none;
+	}
+
+	.display-fee {
+		grid-row-start: 1;
+	}
+}
